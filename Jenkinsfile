@@ -9,7 +9,6 @@ pipeline {
             steps {
                 echo 'Checking out code from GitHub...'
                 checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[credentialsId: 'github-token', url: 'https://github.com/vasavikandala/STUDDY-BUDDY-AI.git']])
-            }
         }
 //         stage('Build Docker Image') {
 //             steps {
