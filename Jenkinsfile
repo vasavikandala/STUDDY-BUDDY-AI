@@ -1,10 +1,10 @@
 pipeline {
     agent any
 
-    // environment {
-    //     DOCKER_HUB_REPO = "vasavi2002/study-buddy-ai"
-    //     DOCKER_HUB_CREDENTIALS_ID = "dockerhub-token"
-    // }
+    environment {
+        DOCKER_HUB_REPO = "vasavi2002/studdybuddy"
+        DOCKER_HUB_CREDENTIALS_ID = "dockerhub-token"
+    }
 
     stages {
         stage('Checkout GitHub') {
@@ -14,25 +14,25 @@ pipeline {
             }
         }
 
-        // stage('Build Docker Image') {
-        //     steps {
-        //         script {
-        //             echo 'Building Docker image...'
-        //             dockerImage = docker.build("${DOCKER_HUB_REPO}:latest")
-        //         }
-        //     }
-        // }
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    echo 'Building Docker image...'
+                    dockerImage = docker.build("${DOCKER_HUB_REPO}:latest")
+                }
+            }
+        }
 
-        // stage('Push Image to DockerHub') {
-        //     steps {
-        //         script {
-        //             echo 'Pushing Docker image to DockerHub...'
-        //             docker.withRegistry('https://index.docker.io/v1/', "${DOCKER_HUB_CREDENTIALS_ID}") {
-        //                 dockerImage.push('latest')
-        //             }
-        //         }
-        //     }
-        // }
+        stage('Push Image to DockerHub') {
+            steps {
+                script {
+                    echo 'Pushing Docker image to DockerHub...'
+                    docker.withRegistry('https://index.docker.io/v1/', "${DOCKER_HUB_CREDENTIALS_ID}") {
+                        dockerImage.push('latest')
+                    }
+                }
+            }
+        }
 
         // stage('Install Kubectl & ArgoCD CLI Setup') {
         //     steps {
