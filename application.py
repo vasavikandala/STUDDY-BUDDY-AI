@@ -11,7 +11,7 @@ def rerun():
 
 def main():
     st.set_page_config(page_title="STUDDY BUDDY AI", layout="wide")
-    st.title("STUDDY BUDDY AI NEW")
+    st.title("STUDDY BUDDY AI NEW1")
 
     if "quiz_manager" not in st.session_state:
         st.session_state.quiz_manager = QuizManager()
