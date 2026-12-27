@@ -34,28 +34,29 @@ pipeline {
             }
         }
 
-        // stage('Install Kubectl & ArgoCD CLI Setup') {
-        //     steps {
-        //         sh '''
-        //             echo 'Installing kubectl & ArgoCD CLI...'
-        //             curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-        //             chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
-        //             curl -sSL -o /usr/local/bin/argocd https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64 && chmod +x /usr/local/bin/argocd
-        //         '''
-        //     }
-        // }
+        stage('Install Kubectl & ArgoCD CLI Setup') {
+            steps {
+                sh '''
+                    echo 'Installing kubectl & ArgoCD CLI...'
+                    curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+                    chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
+                    curl -sSL -o /usr/local/bin/argocd https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64 && chmod +x /usr/local/bin/argocd
+                '''
+            }
+        }
 
-        // stage('Apply Kubernetes & Sync App with ArgoCD') {
-        //     steps {
-        //         withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG_FILE')]) {
-        //             sh '''
-        //                 export KUBECONFIG="$KUBECONFIG_FILE"
-        //                 kubectl apply -f manifests/deployment.yaml && kubectl apply -f manifests/service.yaml
-        //                 ARGOCD_PASS=$(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d)
-        //                 argocd login 104.197.241.164:31704 --username admin --password "$ARGOCD_PASS" --insecure && argocd app sync gitopsapp
-        //             '''
-        //         }
-        //     }
-        // }
+        stage('Apply Kubernetes & Sync App with ArgoCD') {
+            steps {
+                script {
+                    kubeconfig(credentialsId: 'kubeconfig', serverUrl: ' https://192.168.49.2:8443') {
+                        sh '''
+                            argocd login 100.31.195.223:31704 --username admin --password $(kubectl get secret -n argocd argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d) --insecure
+                            argocd app sync study
+                        '''
+                    }
+                }
+            }
+        }
     }
 }
+
